@@ -11,16 +11,17 @@ Melody in Frame: Show Your SYMPHONY Prelude Notes
 
 `main.ts` copies the bundled presentation image to `/output/entry.png`. The image
 presents the SYMPHONY Prelude **Your Melody** card in the site's own navy-and-gold
-style, with the melody as the only large element: the heading, a `PRELUDE PASS`
-label, `Melody No. 317`, and the eight notes both as one aligned text row and as
-eight large numbered tiles. A single thin mat and a small source line frame the
-card; the long explanatory paragraph and Play button are left out so nothing
-competes with the notes.
+style. The eight notes are the largest text on the page: one aligned row of eight
+bordered tiles, each with a crisp note name and a small position number.
+`Melody No. 317` sits above them with a `PRELUDE PASS` label; the heading is
+deliberately smaller than the notes. A single thin mat and a small source line
+frame the card. The site's long paragraph and Play button are left out, and the
+notes are shown once rather than twice, so nothing competes with the melody.
 
 Design shortlist (in preference order): (1) this clean, melody-first card;
-(2) the same card with the site's full paragraph and Play button; (3) a tight
-crop showing only the heading, number and notes. External seeds were used for
-three discarded concepts only: `D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`.
+(2) the earlier version that repeated the notes as both a text row and tiles;
+(3) a tight crop of the live site card. External seeds were used for three
+discarded concepts only: `D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`.
 
 ## Run it
 
