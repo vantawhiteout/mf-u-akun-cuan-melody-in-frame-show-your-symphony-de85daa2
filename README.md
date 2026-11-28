@@ -11,17 +11,19 @@ Melody in Frame: Show Your SYMPHONY Prelude Notes
 
 `main.ts` writes the bundled presentation to `/output/entry.png`. The image
 shows a SYMPHONY Prelude **Your Melody** card: the site's own navy-and-gold
-palette and copy, a large `Melody No. 317`, and the eight notes in one aligned
-row of bordered tiles, each with a small position number. The heading and a
-thin source line are deliberately secondary; there is no glare, crop, repeated
-note list, decorative border competing with the text, or Play control.
+palette and wording, a large `Melody No. 317`, and the eight notes in one
+aligned row of bordered tiles, each with a small position number. One thin
+frame keeps the melody the focus; the eyebrow, source line and rules stay
+secondary. There is no crop, glare, repeated note list, extra chrome or Play
+control.
 
 Twelve presentation concepts were considered before this one was kept. Three
 concepts built from external seeds (`D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`)
 were rejected at the subject gate because they dressed the notes as a dock
 manifest, a library slip and a clinic invoice rather than the Your Melody
-section. Earlier drafts repeated the notes or invented non-site copy; both
-were dropped in favour of the exact site wording and a single note row.
+section. Earlier drafts used four lines of intro copy, nested frames and tall
+tiles with dead space; the final frame compresses the site's exact wording to
+two lines, uses one border and gives the notes the largest type on the card.
 
 ## Run it
 

@@ -1,7 +1,7 @@
 """Render the SYMPHONY Prelude "Your Melody" presentation.
 
-The winner of the internal shortlist: the site's own card copy, palette and
-heading, with its eight notes enlarged into one aligned row for legibility.
+The site's own heading, palette and wording, with the eight notes enlarged
+into one aligned row. One frame only: the notes and the Melody No lead.
 Every value is fixed, so repeated runs give byte-identical PNGs.
 """
 
@@ -9,21 +9,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 W = H = 1024
 BG = (10, 17, 40)
-SECTION = (14, 26, 61)
 CARD = (17, 28, 66)
 GOLD = (212, 175, 55)
 GOLD2 = (240, 212, 122)
 TEXT = (238, 241, 255)
 MUTED = (169, 180, 216)
+RULE = (63, 70, 97)
 FONT_DIR = "C:/Windows/Fonts/"
 
 MELODY_NO = 317
 NOTES = ["C4", "G4", "E5", "A4", "D5", "C5", "G4", "E4"]
 INTRO = [
-    "Every wallet address carries its own melody — an 8-note phrase",
-    "derived from the address itself, following a public recipe anyone",
-    "can recompute (see the FAQ). It is an identity, not an asset:",
-    "it grants no claim, bonus or value.",
+    "Every wallet address carries its own melody — an 8-note phrase derived from the address itself",
+    "following a public recipe anyone can recompute (see the FAQ). It is an identity, not an asset.",
 ]
 
 
@@ -45,40 +43,39 @@ def centered(d, y, text, f, fill, step=3):
 def main():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle((18, 18, 1006, 1006), outline=(53, 71, 126), width=2)
-    d.rectangle((34, 34, 990, 990), fill=SECTION, outline=(53, 71, 126), width=2)
-    d.line((34, 34, 990, 34), fill=GOLD, width=3)
-
-    centered(d, 52, "SYMPHONY  /  PRELUDE", font("segoeui.ttf", 19), GOLD, 5)
-    d.rounded_rectangle((48, 96, 976, 924), radius=22, fill=CARD,
+    d.rectangle((14, 14, 1010, 1010), outline=(53, 71, 126), width=2)
+    d.rounded_rectangle((36, 36, 988, 988), radius=24, fill=CARD,
                         outline=(181, 148, 62), width=3)
-    d.line((80, 96, 944, 96), fill=(181, 148, 62), width=3)
 
-    d.text((86, 126), "Your Melody", font=font("segoeuib.ttf", 62), fill=GOLD2)
-    f_intro = font("segoeui.ttf", 19)
+    centered(d, 58, "SYMPHONY  /  PRELUDE", font("segoeui.ttf", 18), GOLD, 5)
+    d.line((80, 96, 944, 96), fill=RULE, width=2)
+
+    d.text((80, 120), "Your Melody", font=font("segoeuib.ttf", 66), fill=GOLD2)
+    fi = font("segoeui.ttf", 17)
     for i, line in enumerate(INTRO):
-        d.text((86, 212 + i * 27), line, font=f_intro, fill=MUTED)
-    d.line((86, 324, 938, 324), fill=(63, 70, 97), width=2)
+        d.text((82, 208 + i * 26), line, font=fi, fill=MUTED)
+    d.line((80, 292, 944, 292), fill=RULE, width=2)
 
-    d.text((86, 344), "Melody No. " + str(MELODY_NO),
-           font=font("segoeuib.ttf", 68), fill=GOLD2)
-    d.line((86, 434, 938, 434), fill=(63, 70, 97), width=2)
+    d.text((80, 308), "Melody No. " + str(MELODY_NO),
+           font=font("segoeuib.ttf", 72), fill=GOLD2)
+    d.line((80, 410, 944, 410), fill=RULE, width=2)
 
-    d.text((86, 452), "Notes", font=font("segoeui.ttf", 23), fill=MUTED)
-    nf = font("consolab.ttf", 64)
-    sf = font("segoeui.ttf", 19)
-    x0, y0, cw, ch, gap = 86, 496, 96, 242, 12
+    d.text((82, 428), "Notes", font=font("segoeui.ttf", 21), fill=MUTED)
+    nf = font("consolab.ttf", 78)
+    sf = font("segoeui.ttf", 20)
+    x0, y0, cw, ch, gap = 60, 470, 106, 270, 8
     for i, note in enumerate(NOTES):
         x = x0 + i * (cw + gap)
         d.rounded_rectangle((x, y0, x + cw, y0 + ch), radius=12,
                             fill=(22, 35, 81), outline=(181, 148, 62), width=2)
-        d.text((x + (cw - d.textlength(note, font=nf)) / 2, y0 + 46),
+        d.text((x + (cw - d.textlength(note, font=nf)) / 2, y0 + 58),
                note, font=nf, fill=GOLD2)
         s = str(i + 1)
-        d.text((x + (cw - d.textlength(s, font=sf)) / 2, y0 + 180),
+        d.text((x + (cw - d.textlength(s, font=sf)) / 2, y0 + 205),
                s, font=sf, fill=MUTED)
 
-    centered(d, 806, "symphony-opus.pages.dev  ·  Your Melody",
+    d.line((80, 844, 944, 844), fill=RULE, width=2)
+    centered(d, 878, "symphony-opus.pages.dev  ·  Your Melody",
              font("segoeui.ttf", 18), (147, 159, 200), 2)
     img.save("assets/entry.png", optimize=True)
 
