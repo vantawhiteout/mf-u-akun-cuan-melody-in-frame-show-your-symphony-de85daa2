@@ -10,10 +10,17 @@ Melody in Frame: Show Your SYMPHONY Prelude Notes
 ## What this entry does
 
 `main.ts` copies the bundled presentation image to `/output/entry.png`. The image
-shows a Your Melody card in the SYMPHONY Prelude navy-and-gold style: the heading,
-the Melody No (Prelude Pass number), the eight notes as plain text and as eight
-numbered tiles, the site's own explanatory copy, and its Play button. A thin
-double-rule mat and a small source line frame the card without covering it.
+presents the SYMPHONY Prelude **Your Melody** card in the site's own navy-and-gold
+style, with the melody as the only large element: the heading, a `PRELUDE PASS`
+label, `Melody No. 317`, and the eight notes both as one aligned text row and as
+eight large numbered tiles. A single thin mat and a small source line frame the
+card; the long explanatory paragraph and Play button are left out so nothing
+competes with the notes.
+
+Design shortlist (in preference order): (1) this clean, melody-first card;
+(2) the same card with the site's full paragraph and Play button; (3) a tight
+crop showing only the heading, number and notes. External seeds were used for
+three discarded concepts only: `D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`.
 
 ## Run it
 
@@ -22,8 +29,9 @@ node main.ts
 ```
 
 The entrypoint needs no packages, no network and no environment values. It
-validates the shipped PNG (signature, IEND chunk, 1024 x 1024, at most 1 MiB)
-before writing it. Output is deterministic: repeated runs produce identical bytes.
+validates the shipped PNG (signature, IHDR chunk and colour type, 1024 x 1024,
+at most 1 MiB, IEND chunk) before writing it. Output is deterministic: repeated
+runs produce identical bytes in well under a second.
 
 ## Files
 
