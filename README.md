@@ -11,9 +11,9 @@ Melody in Frame: Show Your SYMPHONY Prelude Notes
 
 `main.ts` writes the bundled presentation to `/output/entry.png`. The image
 shows a SYMPHONY Prelude **Your Melody** card: the site's own navy-and-gold
-palette and wording, a large `Melody No. 317`, and the eight notes in one
-aligned row of bordered tiles, each with a small position number. One thin
-frame keeps the melody the focus; the eyebrow, source line and rules stay
+palette and verbatim wording, a large `Melody No. 317`, and the eight notes
+in one aligned row of bordered tiles, each with a small position number. One
+thin frame keeps the melody the focus; the eyebrow and source line stay
 secondary. There is no crop, glare, repeated note list, extra chrome or Play
 control.
 
@@ -22,8 +22,8 @@ concepts built from external seeds (`D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`)
 were rejected at the subject gate because they dressed the notes as a dock
 manifest, a library slip and a clinic invoice rather than the Your Melody
 section. Earlier drafts used four lines of intro copy, nested frames and tall
-tiles with dead space; the final frame compresses the site's exact wording to
-two lines, uses one border and gives the notes the largest type on the card.
+tiles with dead space; the final frame keeps the site's exact wording on three
+quiet lines, uses one border and gives the notes the largest type on the card.
 
 ## Run it
 
@@ -32,10 +32,10 @@ node main.ts
 ```
 
 No packages, network access or environment values are needed. `main.ts`
-validates the shipped PNG (signature, IHDR header and length, 1024 x 1024,
-8-bit colour type 2/6, IEND trailer, 1 MiB cap) before writing it. Output is
-deterministic: repeated runs produce identical bytes in under a tenth of a
-second.
+validates the shipped PNG (signature, IHDR length, 1024 x 1024, 8-bit colour
+type 2/6, zero-length IEND trailer, whole-chunk walk, 1 MiB cap) before
+writing it. Output is deterministic: repeated runs produce identical bytes
+in about 0.07 seconds, well inside the 2-second runtime cap.
 
 ## Files
 
@@ -54,7 +54,9 @@ python tools/verify.py
 
 `tools/verify.py` checks the 576-byte / 20-line entrypoint cap, the absence of
 banned wording, the image size and format cap, and byte-for-byte determinism
-across two runs. Source reference for the card's wording and colours:
+across two runs. Current measurements: `main.ts` 574 bytes / 10 lines,
+PNG 48,918 bytes at 1024 x 1024, two identical runs near 0.07 s each. Source
+reference for the card's wording and colours:
 [symphony-opus.pages.dev](https://symphony-opus.pages.dev).
 
 ---

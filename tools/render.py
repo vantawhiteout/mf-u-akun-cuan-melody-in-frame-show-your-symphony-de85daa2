@@ -20,8 +20,9 @@ FONT_DIR = "C:/Windows/Fonts/"
 MELODY_NO = 317
 NOTES = ["C4", "G4", "E5", "A4", "D5", "C5", "G4", "E4"]
 INTRO = [
-    "Every wallet address carries its own melody — an 8-note phrase derived from the address itself",
-    "following a public recipe anyone can recompute (see the FAQ). It is an identity, not an asset.",
+    "Every wallet address carries its own melody — an 8-note phrase derived from the address",
+    "itself, following a public recipe anyone can recompute (see the FAQ). It is an identity,",
+    "not an asset: it grants no claim, bonus or value.",
 ]
 
 
@@ -60,7 +61,7 @@ def main():
            font=font("segoeuib.ttf", 72), fill=GOLD2)
     d.line((80, 410, 944, 410), fill=RULE, width=2)
 
-    d.text((82, 428), "Notes", font=font("segoeui.ttf", 21), fill=MUTED)
+    d.text((82, 428), "Notes:", font=font("segoeui.ttf", 21), fill=MUTED)
     nf = font("consolab.ttf", 78)
     sf = font("segoeui.ttf", 20)
     x0, y0, cw, ch, gap = 60, 470, 106, 270, 8
