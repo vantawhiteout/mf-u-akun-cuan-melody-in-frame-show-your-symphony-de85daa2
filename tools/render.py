@@ -1,8 +1,8 @@
 """Render the SYMPHONY Prelude "Your Melody" presentation.
 
 One site-faithful navy-and-gold card, one thin frame. The eight notes are the
-largest type in the frame; the Melody No sits immediately above them. All
-values are fixed, so repeated runs produce a byte-identical PNG.
+largest type in the frame; the Melody No sits immediately above them. Every
+value is fixed, so repeated runs produce a byte-identical PNG.
 """
 
 from PIL import Image, ImageDraw, ImageFont
@@ -47,36 +47,40 @@ def main():
     d.rounded_rectangle((52, 52, 972, 972), radius=14,
                         outline=(44, 58, 104), width=1)
 
-    centered(d, 76, "SYMPHONY / PRELUDE", font("segoeui.ttf", 18), GOLD, 4)
-    d.line((84, 114, 940, 114), fill=RULE, width=2)
-    d.text((84, 136), "Your Melody", font=font("segoeuib.ttf", 66), fill=GOLD2)
-    d.text((86, 222), "An 8-note phrase derived from the address itself.",
+    centered(d, 70, "SYMPHONY / PRELUDE", font("segoeui.ttf", 18), GOLD, 4)
+    d.line((84, 106, 940, 106), fill=RULE, width=2)
+    d.text((84, 126), "Your Melody", font=font("segoeuib.ttf", 68), fill=GOLD2)
+    d.text((86, 212), "Every wallet carries its own eight-note melody.",
            font=font("segoeui.ttf", 19), fill=MUTED)
-    d.line((84, 264, 940, 264), fill=RULE, width=2)
+    d.line((84, 250, 940, 250), fill=RULE, width=2)
 
-    spaced(d, 86, 288, "PRELUDE PASS", font("segoeuib.ttf", 17), GOLD, 3)
-    d.text((82, 316), "Melody No. " + NO,
-           font=font("segoeuib.ttf", 74), fill=GOLD2)
-    d.line((84, 418, 940, 418), fill=RULE, width=2)
+    spaced(d, 86, 270, "PRELUDE PASS", font("segoeuib.ttf", 17), GOLD, 3)
+    d.text((82, 294), "Melody No. " + NO,
+           font=font("segoeuib.ttf", 80), fill=GOLD2)
+    d.line((84, 400, 940, 400), fill=RULE, width=2)
 
-    d.text((86, 434), "Notes:", font=font("segoeui.ttf", 22), fill=MUTED)
-    nf = font("consolab.ttf", 80)
-    sf = font("segoeui.ttf", 20)
-    x0, y0, cw, ch, gap = 60, 476, 106, 252, 8
+    d.text((86, 414), "Notes:", font=font("segoeui.ttf", 22), fill=MUTED)
+    size = 88
+    nf = font("consolab.ttf", size)
+    while d.textlength("C4", font=nf) > 95:
+        size -= 2
+        nf = font("consolab.ttf", size)
+    sf = font("segoeui.ttf", 21)
+    x0, y0, cw, ch, gap = 54, 452, 109, 320, 6
     for i, note in enumerate(NOTES):
         x = x0 + i * (cw + gap)
         d.rounded_rectangle((x, y0, x + cw, y0 + ch), radius=10,
                             fill=TILE, outline=GOLD, width=2)
-        d.text((x + (cw - d.textlength(note, font=nf)) / 2, y0 + 62),
+        d.text((x + (cw - d.textlength(note, font=nf)) / 2, y0 + 80),
                note, font=nf, fill=GOLD2)
-        d.line((x + 18, y0 + 162, x + cw - 18, y0 + 162),
+        d.line((x + 16, y0 + 194, x + cw - 16, y0 + 194),
                fill=(58, 72, 116), width=1)
         s = str(i + 1)
-        d.text((x + (cw - d.textlength(s, font=sf)) / 2, y0 + 184),
+        d.text((x + (cw - d.textlength(s, font=sf)) / 2, y0 + 216),
                s, font=sf, fill=MUTED)
 
-    d.line((84, 774, 940, 774), fill=RULE, width=2)
-    centered(d, 880, "symphony-opus.pages.dev  ·  Your Melody",
+    d.line((84, 812, 940, 812), fill=RULE, width=2)
+    centered(d, 886, "symphony-opus.pages.dev  ·  Your Melody",
              font("segoeui.ttf", 18), (147, 159, 200), 2)
     img.save("assets/entry.png", optimize=True)
 

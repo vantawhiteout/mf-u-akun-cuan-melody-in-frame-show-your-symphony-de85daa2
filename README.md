@@ -9,18 +9,20 @@ Melody in Frame: Show Your SYMPHONY Prelude Notes
 
 ## What this entry does
 
-`main.ts` copies the bundled card to `/output/entry.png`. The card uses the
-site's navy-and-gold palette and its `Your Melody` wording: a large
-`Melody No. 317`, and eight notes — C4 G4 E5 A4 D5 C5 G4 E4 — in one aligned
-row of tiles, each numbered 1–8. One frame, one hairline, one quiet source
-line; no stave, ticket motif, callouts, crop or Play control.
+`main.ts` copies the bundled card to `/output/entry.png`. The card is the
+`Your Melody` section in the site's navy-and-gold palette: the exact heading,
+a site-derived one-line description, `PRELUDE PASS`, a large `Melody No. 317`,
+and the eight notes — C4 G4 E5 A4 D5 C5 G4 E4 — in one aligned row of tiles,
+each numbered 1–8. Notes sit at 88 px in evenly padded tiles; the Pass number
+sits at 80 px immediately above. One frame, three hairlines, one quiet source
+line. No stave, ticket motif, callouts, crop or Play control.
 
-Twelve concepts were screened. The three seeded alternatives
-(`D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`) failed the subject gate because a
-dock manifest, library slip and clinic invoice are not the Your Melody
-section. Earlier drafts carried four lines of copy, nested frames and tall
-tiles with dead space; this one keeps a single source line and gives the
-notes the largest type on the card.
+Twelve concepts were screened on the subject gate first. The three seeded
+alternatives (`D13-M23-T4`, `D8-M0-T12`, `D16-M0-T15`) failed because a dock
+manifest, library slip and clinic invoice are not the Your Melody section.
+Crop-only, staff-only, browser-chrome and photo-of-a-screen variants lose the
+head-to-head to a labelled melody image. This layout keeps the notes and the
+Pass number as the largest type and leaves the rest secondary.
 
 ## Run it
 
@@ -29,16 +31,18 @@ node main.ts
 ```
 
 No packages, network or environment values. `main.ts` validates the shipped
-PNG (signature, whole-chunk walk, 1024 × 1024, 8-bit non-interlaced colour
-type 2/6, zero-length IEND trailer, 1 MiB cap) before writing it. Output is
-deterministic: two runs give identical bytes in about 0.08 s.
+PNG before writing it: signature, a complete chunk walk that requires a
+non-empty IDAT, 1024 × 1024, 8-bit non-interlaced colour type 2/6, zero-length
+IEND trailer and the 1 MiB cap. Output is deterministic: two runs give
+identical bytes in about 0.07 s.
 
 ## Files
 
 - `main.ts` — entrypoint; validates and writes the PNG.
 - `assets/entry.png` — the shipped 1024 × 1024 PNG artifact.
 - `tools/render.py` — offline renderer for the artifact (Pillow).
-- `tools/verify.py` — integrity, cap and determinism checks.
+- `tools/verify.py` — integrity, cap, banned-term and determinism checks.
+- `tools/check_local.py` — independent chunk walk with CRC, runtime and cap checks.
 - `LICENSE` — MIT (`SPDX-License-Identifier: MIT`).
 
 ## Recreate and check
@@ -46,13 +50,13 @@ deterministic: two runs give identical bytes in about 0.08 s.
 ```sh
 python tools/render.py
 python tools/verify.py
+python tools/check_local.py
 ```
 
-`verify.py` checks the 576-byte / 20-line entrypoint cap, banned wording, the
-image cap and byte-for-byte determinism. Current measurements: `main.ts`
-575 bytes / 10 lines, PNG 42,920 bytes, two identical runs near 0.08 s each.
-Source reference for wording and colours:
-[symphony-opus.pages.dev](https://symphony-opus.pages.dev).
+Current measurements: `main.ts` 572 bytes / 10 lines, PNG 44,473 bytes,
+runtime near 0.07 s, two identical runs, PNG sha256
+`8676f07efffb52aebb93e33672d336ba0cbd0f31b55355ad3e4e8db31f8374b7`.
+Wording and colours follow [symphony-opus.pages.dev](https://symphony-opus.pages.dev).
 
 ---
 
